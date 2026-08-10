@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import { Clock3, MapPin, MessageCircle } from "lucide-react";
+import { BudgetForm } from "@/components/BudgetForm";
+
+export const metadata: Metadata = { title: "Solicitar presupuesto", description: "Pedí un presupuesto de herrería a medida en Córdoba." };
+
+export default function PresupuestoPage() {
+  return <><section className="metal-grid border-b border-white/10 py-16 sm:py-20"><div className="section-shell"><p className="eyebrow mb-4">Hablemos de tu proyecto</p><h1 className="display-title max-w-4xl text-4xl sm:text-6xl">Solicitá tu presupuesto</h1><p className="mt-5 max-w-2xl text-lg leading-8 text-muted">Completá el formulario con los detalles de tu idea. Te contactamos para asesorarte y preparar una propuesta a medida.</p></div></section><section className="py-16 sm:py-24"><div className="section-shell grid gap-10 lg:grid-cols-[1.4fr_.6fr]"><BudgetForm /><aside className="space-y-5"><div className="border border-white/10 bg-steel p-6"><h2 className="font-display text-xl font-bold uppercase">¿Necesitás una respuesta rápida?</h2><p className="mt-3 text-sm leading-6 text-muted">Escribinos directamente y contanos brevemente qué necesitás.</p><a href="https://wa.me/5493517405700" target="_blank" rel="noreferrer" className="mt-6 flex items-center justify-center gap-2 rounded-sm bg-whatsapp px-4 py-3.5 font-bold text-black"><MessageCircle size={19} /> Consultar por WhatsApp</a></div><Info icon={<MapPin />} title="Área de trabajo" text="Cobertura en toda la ciudad de Córdoba y alrededores." /><Info icon={<Clock3 />} title="Tiempo de respuesta" text="Respondemos consultas dentro de las próximas 24 horas hábiles." /><div className="border-l-2 border-ember bg-steel p-6"><p className="text-sm text-muted">Contacto directo</p><p className="mt-2 font-display text-xl font-bold">+54 9 3517 40-5700</p></div></aside></div></section></>;
+}
+
+function Info({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) { return <div className="flex gap-4 border border-white/10 p-5"><span className="text-ember">{icon}</span><div><h2 className="font-semibold">{title}</h2><p className="mt-1 text-sm leading-6 text-muted">{text}</p></div></div>; }

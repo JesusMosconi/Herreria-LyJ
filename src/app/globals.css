@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: Inter, Arial, sans-serif;
+  --font-display: Montserrat, Arial, sans-serif;
+  --color-ember: #c65d2e;
+  --color-iron: #111315;
+  --color-steel: #1b1e21;
+  --color-muted: #a8aaad;
+  --color-whatsapp: #25d366;
+}
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #111315; color: #f4f1ec; }
+button, a, input, select, textarea { outline-color: #c65d2e; }
+::selection { background: #c65d2e; color: white; }
+.metal-grid { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 42px 42px; }
+.section-shell { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+.eyebrow { color: #c65d2e; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.display-title { font-family: var(--font-montserrat); font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; }
+.field { width: 100%; border: 1px solid #3b3e41; background: #17191b; border-radius: .25rem; padding: .85rem 1rem; color: white; transition: border-color .2s; }
+.field:focus { border-color: #c65d2e; outline: none; }
