@@ -1,16 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { MapPin } from "lucide-react";
 import { useState } from "react";
-import { categories, trabajos, type Category } from "@/data/trabajos";
+import { trabajos } from "@/data/trabajos";
+
+const filters = ["Todos", "Rejas", "Portones", "Escaleras", "Estructuras", "Muebles"] as const;
+const categoryMap: Record<(typeof filters)[number], string> = { Todos: "", Rejas: "Rejas y Aberturas", Portones: "Portones", Escaleras: "Escaleras y Barandas", Estructuras: "Estructuras Metálicas", Muebles: "Muebles y Decoración" };
 
 export function WorksGallery() {
-  const [active, setActive] = useState<Category>("Todos");
-  const filtered = active === "Todos" ? trabajos : trabajos.filter(work => work.category === active);
-  return <>
-    <div className="mb-10 flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Filtrar trabajos por categoría">{categories.map(category => <button key={category} type="button" onClick={() => setActive(category)} aria-pressed={active === category} className={`shrink-0 rounded-sm border px-4 py-2.5 text-sm font-semibold transition ${active === category ? "border-ember bg-ember text-white" : "border-white/15 text-muted hover:border-white/40 hover:text-white"}`}>{category}</button>)}</div>
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(work => <article key={work.title} className="group overflow-hidden border border-white/10 bg-steel"><div className="relative h-72 overflow-hidden"><Image src={work.image} alt={work.title} fill className="object-cover transition duration-500 group-hover:scale-105" /><span className="absolute top-4 left-4 bg-black/80 px-3 py-1.5 text-xs font-bold text-ember uppercase backdrop-blur">{work.category}</span></div><div className="p-6"><h2 className="font-display text-xl font-bold">{work.title}</h2><p className="mt-3 flex items-center gap-2 text-sm text-muted"><MapPin size={15} className="text-ember" /> {work.location}</p></div></article>)}</div>
-    {filtered.length === 0 && <p className="py-16 text-center text-muted">Todavía no hay trabajos en esta categoría.</p>}
-  </>;
+  const [active, setActive] = useState<(typeof filters)[number]>("Todos");
+  const filtered = active === "Todos" ? trabajos : trabajos.filter(work => work.category === categoryMap[active]);
+  return <><section className="flex flex-wrap gap-3 mb-12 justify-center">{filters.map(filter => <button key={filter} type="button" onClick={() => setActive(filter)} className={active === filter ? "px-6 py-2 rounded-full bg-primary-container text-white font-label-bold text-label-bold hover:bg-inverse-primary transition-colors shadow-lg shadow-primary-container/20" : "px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-bold text-label-bold hover:border-primary hover:text-primary transition-colors bg-surface-dim"}>{filter}</button>)}</section><section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">{filtered.map((work, index) => <div key={work.title} className={`group relative overflow-hidden rounded-xl border border-surface-variant bg-surface-container-low aspect-[4/3] cursor-pointer ${index === 1 ? "lg:col-span-2" : ""}`}><Image className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src={work.image} alt={work.title} fill sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 100vw" /><div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"><span className="text-primary font-label-bold text-label-bold uppercase tracking-wider mb-2">{active === "Todos" ? ({ "Rejas y Aberturas": "Rejas", "Escaleras y Barandas": "Escaleras", "Estructuras Metálicas": "Estructuras", "Muebles y Decoración": "Muebles", Portones: "Portones" } as Record<string, string>)[work.category] : active}</span><h3 className="text-headline-lg-mobile font-headline-lg-mobile text-on-background">{work.title}</h3></div><div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-outline to-transparent opacity-50" /></div>)}</section></>;
 }

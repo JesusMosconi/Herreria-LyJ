@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body className="font-sans antialiased">
+      <body className="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md text-body-md selection:bg-primary-container selection:text-white">
         <Header />
-        <main>{children}</main>
+        {children}
         <Footer />
         <WhatsAppFloatingButton />
       </body>
